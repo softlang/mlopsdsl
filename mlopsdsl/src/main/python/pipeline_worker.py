@@ -363,7 +363,7 @@ def main():
                 }
                 joblib.dump(deployment_artifact, model_file_path)
                 
-                send_response("SUCCESS", f"Model {algo} trained successfully.", str(model_file_path))
+                send_response("SUCCESS", f"Model {algo} trained successfully.", model_file_path.as_posix())
             
             elif cmd == "EVAL":
                 metric = request["metric"]

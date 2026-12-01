@@ -41,6 +41,17 @@ public loc getPath(str file) {
 @synopsis{True when this evaluator is running on Windows.}
 private bool isWindowsOS() = /^(?i)windows/ := getSystemProperty("os.name");
 
+@synopsis{Converts a location to an absolute path string the OS (and thus Python) understands.
+`loc.path` yields the URI path, which on Windows looks like `/c:/temp/x.csv`; the leading
+slash before the drive letter must be stripped there. On Linux/macOS the path is returned as-is.}
+public str osPath(loc l) {
+    str p = resolveLocation(l).path;
+    if (isWindowsOS(), /^\/[A-Za-z]:/ := p) {
+        p = p[1..];
+    }
+    return p;
+}
+
 @synopsis{Relative resource path (from a source-/classpath root) of the python executable
 inside the virtual environment `.mlopsenv`, made independent of the OS the extension runs on.}
 private str pythonExecutableRelPath()

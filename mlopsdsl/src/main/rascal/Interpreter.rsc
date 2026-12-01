@@ -101,7 +101,7 @@ MLOpsStore evalLoad(Load l:stepLoad(StrLit path, StrLit target, list[StrLit] dbU
         return cStore(targetAsStr, size(dbURL) != 0, s.task, s.messages);
     }
     str p = evalStrLit(path);
-    str absolutePath = (l.src.parent + p).path;
+    str absolutePath = osPath(l.src.parent + p);
     PythonCmd cmd = loadCmd("LOAD", absolutePath, targetAsStr, size(dbURL) != 0 ? evalStrLit(dbURL[0]) : "", reRun);
     PythonResponse res = sendJsonToPython(pid, cmd);
     reportResult(res, "LOAD", l.src);
@@ -279,7 +279,7 @@ MLOpsStore evalModel(Model m:stepModel(modelTrain(Algorithm algo, StrLit path, l
         return cStore(s.targetVariable, s.dbConnection, taskOf(algo), s.messages);
     }
     str p = evalStrLit(path);
-    str modelDir = (m.src.parent + p).path + "/<s.name>";
+    str modelDir = osPath(m.src.parent + p + s.name);
     str algo_as_string = evalAlgo(algo);
     PythonCmd cmd = trainCmd("TRAIN", algo_as_string, params, modelDir);
     PythonResponse res = sendJsonToPython(pid, cmd);
